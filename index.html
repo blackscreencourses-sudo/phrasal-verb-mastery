@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Screen English - Phrasal Verb Mastery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>Black Screen English</h1>
+            <p class="course-name">Phrasal Verb Mastery</p>
+        </div>
+    </header>
+
+    <div id="app">
+        <div id="welcomeScreen" class="screen active">
+            <div class="welcome-container">
+                <h2>Welcome to Phrasal Verb Mastery</h2>
+                <input type="text" id="studentName" placeholder="Enter your name" />
+                <button onclick="startCourse()">Start Learning</button>
+            </div>
+        </div>
+
+        <div id="dashboardScreen" class="screen">
+            <div class="dashboard-container">
+                <div class="welcome-message">
+                    <h2 id="welcomeBack"></h2>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-card">
+                        <h3>Course Progress</h3>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="progressText"></p>
+                    </div>
+                </div>
+
+                <div class="main-actions">
+                    <button class="dashboard-btn primary" onclick="continueLearning()">
+                        <span class="btn-icon">▶️</span>
+                        <div class="btn-content">
+                            <span class="btn-title">Continue Learning</span>
+                            <span class="btn-desc" id="continueDesc">Start from Lesson 1</span>
+                        </div>
+                    </button>
+                    <button class="dashboard-btn primary" onclick="showAllLessons()">
+                        <span class="btn-icon">📚</span>
+                        <div class="btn-content">
+                            <span class="btn-title">All Lessons</span>
+                            <span class="btn-desc">Browse all 60 lessons</span>
+                        </div>
+                    </button>
+                    <button class="dashboard-btn primary" onclick="showReviewMistakes()">
+                        <span class="btn-icon">🔄</span>
+                        <div class="btn-content">
+                            <span class="btn-title">Review Mistakes</span>
+                            <span class="btn-desc" id="mistakesDesc">No mistakes yet</span>
+                        </div>
+                    </button>
+                    <button class="dashboard-btn primary" onclick="showIndex()">
+                        <span class="btn-icon">🔍</span>
+                        <div class="btn-content">
+                            <span class="btn-title">Phrasal Verb Index</span>
+                            <span class="btn-desc">Search all 893 phrasal verbs</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="secondary-info">
+                    <button class="dashboard-btn success cert-btn" onclick="showCertificate()">
+                        <span class="btn-icon">🏆</span>
+                        Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lessonsScreen" class="screen">
+            <div class="lessons-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showDashboard()">← Back</button>
+                    <h2>All Lessons</h2>
+                </div>
+                <div id="lessonsList" class="lessons-grid"></div>
+            </div>
+        </div>
+
+        <div id="lessonScreen" class="screen">
+            <div class="lesson-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showAllLessons()">← Back</button>
+                    <h2 id="lessonTitle"></h2>
+                    <span id="cardProgress"></span>
+                </div>
+                <div id="cardContainer" class="card-container">
+                    <div class="phrasal-card" onclick="nextCard()">
+                        <div class="card-content">
+                            <h3 class="phrasal-verb" id="cardVerb"></h3>
+                            <p class="definition" id="cardDefinition"></p>
+                            <div class="examples">
+                                <p class="example" id="example1"></p>
+                                <p class="example" id="example2"></p>
+                                <p class="example" id="example3"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quizScreen" class="screen">
+            <div class="quiz-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="exitQuiz()">← Exit Quiz</button>
+                    <h2 id="quizTitle"></h2>
+                    <span id="quizProgress"></span>
+                </div>
+                <div id="quizContent">
+                    <div class="question-card">
+                        <p class="question-text" id="questionText"></p>
+                        <div id="optionsContainer" class="options-container"></div>
+                    </div>
+                    <div id="feedbackCard" class="feedback-card hidden">
+                        <div class="feedback-content">
+                            <h3 id="feedbackTitle"></h3>
+                            <div id="feedbackExplanation" class="feedback-explanation"></div>
+                            <button class="next-btn" onclick="nextQuestion()">Next Question</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="quizResults" class="quiz-results hidden">
+                    <h2>Quiz Complete!</h2>
+                    <div class="results-content">
+                        <div class="score-display">
+                            <span class="score-value" id="quizScore"></span>
+                            <span class="score-label">Your Score</span>
+                        </div>
+                        <button class="dashboard-btn primary" onclick="completeQuiz()">Back to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reviewScreen" class="screen">
+            <div class="review-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showDashboard()">← Back</button>
+                    <h2>Review Mistakes</h2>
+                    <span id="reviewProgress"></span>
+                </div>
+                <div id="reviewContent">
+                    <div class="question-card">
+                        <p class="question-text" id="reviewQuestionText"></p>
+                        <div id="reviewOptionsContainer" class="options-container"></div>
+                    </div>
+                    <div id="reviewFeedbackCard" class="feedback-card hidden">
+                        <div class="feedback-content">
+                            <h3 id="reviewFeedbackTitle"></h3>
+                            <div id="reviewFeedbackExplanation" class="feedback-explanation"></div>
+                            <button class="next-btn" onclick="nextReviewQuestion()">Next Question</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="noMistakes" class="no-mistakes hidden">
+                    <h2>No Mistakes Yet!</h2>
+                    <p>You haven't made any mistakes. Keep up the great work!</p>
+                    <button class="dashboard-btn primary" onclick="showDashboard()">Back to Dashboard</button>
+                </div>
+                <div id="reviewComplete" class="review-complete hidden">
+                    <h2>Review Complete!</h2>
+                    <p>You've reviewed all your mistakes.</p>
+                    <button class="dashboard-btn primary" onclick="showDashboard()">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="certificateScreen" class="screen">
+            <div class="certificate-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showDashboard()">← Back</button>
+                    <h2>Certificate</h2>
+                </div>
+                <div id="certificateContent">
+                    <div class="certificate" id="certificateCard">
+                        <div class="certificate-border">
+                            <div class="certificate-header">
+                                <h2>Certificate of Completion</h2>
+                            </div>
+                            <div class="certificate-body">
+                                <p class="cert-text">This is to certify that</p>
+                                <h3 class="cert-name" id="certName"></h3>
+                                <p class="cert-text">has successfully completed</p>
+                                <h4 class="cert-course">Phrasal Verb Mastery</h4>
+                                <p class="cert-text">by</p>
+                                <h4 class="cert-brand">Black Screen English</h4>
+                                <div class="cert-details">
+                                    <div class="cert-detail">
+                                        <span class="cert-label">Completion Date:</span>
+                                        <span id="certDate"></span>
+                                    </div>
+                                    <div class="cert-detail">
+                                        <span class="cert-label">Certificate ID:</span>
+                                        <span id="certId"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="dashboard-btn primary" onclick="downloadCertificate()">Download Certificate</button>
+                </div>
+                <div id="noCertificate" class="no-certificate hidden">
+                    <h2>Certificate Not Available</h2>
+                    <p>Complete all 60 lessons and quizzes to earn your certificate.</p>
+                    <button class="dashboard-btn primary" onclick="showDashboard()">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="indexScreen" class="screen">
+            <div class="index-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showDashboard()">← Back</button>
+                    <h2>Phrasal Verb Index</h2>
+                </div>
+                <div class="index-search-bar">
+                    <input type="text" id="indexSearch" placeholder="Search phrasal verbs..." oninput="renderIndex(this.value)" />
+                </div>
+                <div id="indexList" class="index-list"></div>
+            </div>
+        </div>
+
+        <div id="uploadScreen" class="screen">
+            <div class="upload-container">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showDashboard()">← Back</button>
+                    <h2>Upload Lesson Content</h2>
+                </div>
+                <div class="upload-content">
+                    <div class="template-section">
+                        <h3>JSON Template</h3>
+                        <p>Copy this template and fill in your lesson content:</p>
+                        <div class="template-box">
+                            <pre id="jsonTemplate">{
+  "lessonNumber": 1,
+  "phrasalVerbs": [
+    {
+      "verb": "bring up",
+      "definition": "To mention or introduce a topic in conversation",
+      "examples": [
+        "She brought up an interesting point during the meeting.",
+        "I don't want to bring up past mistakes.",
+        "He brought up the issue of salary during the interview."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "She _______ an important issue at the meeting yesterday.",
+      "options": [
+        "brought up",
+        "brought down",
+        "brought in",
+        "brought out"
+      ],
+      "correctAnswer": 0,
+      "phrasalVerb": "bring up",
+      "definition": "To mention or introduce a topic in conversation"
+    }
+  ]
+}</pre>
+                            <button class="copy-btn" onclick="copyTemplate()">Copy Template</button>
+                        </div>
+                    </div>
+                    <div class="upload-section">
+                        <h3>Paste Lesson JSON</h3>
+                        <textarea id="jsonInput" placeholder="Paste your lesson JSON here..."></textarea>
+                        <button class="upload-btn" onclick="uploadLesson()">Upload Lesson</button>
+                        <p id="uploadStatus" class="upload-status"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="popSound" preload="auto"></audio>
+    <audio id="chimeSound" preload="auto"></audio>
+    <audio id="buzzerSound" preload="auto"></audio>
+    <audio id="completionSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiQFAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAFAACAgoSGiIqMjpCSlJaYmpyeoKKkpqirra+xsrS2uLq7vb/BwsPFxsjKy83Oz9HT1NbX2dvd3uDh4+Tl5+nr7O3v8PHz9fb3+Pn7/P3+/wABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8AAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AA==" type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
